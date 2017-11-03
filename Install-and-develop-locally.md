@@ -32,12 +32,12 @@ AppHub is usually run in the cloud by deploying a ui-app-hub instance, supportin
 * ui-microapp on port 9000
 * px-sample-app on port 9004
 
-**Install ui-app-hub**
+## Install ui-app-hub
 
 First, run the following commands in your shell to clone ui-app-hub and install its dependencies:
 
 ```
-$ git clone https://github.build.ge.com/hubs/ui-app-hub.git
+$ git clone https://github.build.ge.com/hubs/ui-app-hub.git && cd ui-app-hub
 $ npm install
 $ bower install
 ```
@@ -48,7 +48,7 @@ Add the local pds-chrome folder to ui-app-hub's bower_components folder by runni
 $ bower link pds-chrome
 ```
 
-In ui-app-hub, replace `localconfig.json` file with the following:
+In the ui-app-hub folder, replace `localconfig.json` file with the following:
 
 ```
 {
@@ -80,3 +80,147 @@ Finally, start the service:
 $ npm run start
 ```
 
+## Install ui-config-service
+
+First, run the following commands in your shell to clone ui-config-service and install its dependencies:
+
+```
+$ git clone https://github.build.ge.com/hubs/ui-config-service.git && cd ui-config-service
+$ npm install
+$ bower install
+```
+
+In the ui-config-service folder, replace `localconfig.json` file with the following:
+
+```
+{
+  "tenant": {
+    "tenancyMode": "single",
+    "singleTenant" : {
+      "id": "local-single-tenant-mode",
+      "uaaServer": "https://dd8418b1-b93e-4e88-be62-172b2020ebf0.predix-uaa.run.asv-pr.ice.predix.io",
+      "uaaClientId": "sessionproxy",
+      "uaaClientSecret": "blahblah",
+      "configServiceHost": "http://localhost:3100",
+      "route": "localhost",
+      "contextPath": "",
+      "serverURL": "http://localhost:3000",
+      "customHeader": {
+        "foo":"bar",
+        "Cache-Control": "public, max-age=1209600"
+      }
+    },
+    "hubConfigService": "http://localhost:3100",
+    "searchPath": "/tenant"
+  },
+  "config": {
+    "name": "PDS AppHub Demo",
+    "user": {
+      "name": "Edison1879",
+      "firstName": "Thomas",
+      "lastName": "Edison",
+      "picture": "/ui-hub-assets/images/avatar.jpg"
+    },
+    "preferences": {
+      "preferredLocale" : "en"
+    },
+    "theme": {
+      "baseUri": "http://localhost:3005",
+      "main": "src/main.handlebars",
+      "options": {
+        "nav": {
+          "position": "horizontal"
+        },
+        "brandingBar": {
+          "disabled": false,
+          "hidePoweredByPredix": false,
+          "hideGELogo": false
+        }
+      }
+    },
+    "apps": [
+      {
+        "id":"local",
+        "host":"http://localhost:9000",
+        "path":"/local",
+        "template":"/index.html",
+        "default": true,
+        "items": [
+          {
+            "id": "local",
+            "label": "Dashboards",
+            "icon": "px-fea:dashboard",
+            "path": "/local/#/",
+            "items": [
+              {
+                "label": "Service Dashboard",
+                "id": "local.dashboards",
+                "path": "/local/#/subnav1"
+              },
+              {
+                "label": "User Dashboard",
+                "id": "local.dashboards",
+                "path": "/local/#/subnav2"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "analytics",
+        "location": "main",
+        "host": "http://localhost:9004",
+        "path": "/analytics",
+        "template": "/index.html",
+        "items": [
+          {
+            "id": "analytics",
+            "label": "Analytics",
+            "icon": "px-fea:analytics",
+            "path": "/analytics/#/",
+            "items": [
+              {
+                "label": "Dashboard",
+                "id": "analytics.dashboard",
+                "path": "/analytics/#/dashboard"
+              },
+              {
+                "label": "Tabs",
+                "id": "analytics.dashboards",
+                "path": "/analytics/#/tabs"
+              },
+              {
+                "label": "Inbox",
+                "id": "analytics.dashboards",
+                "path": "/analytics/#/inbox"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id":"user",
+        "location": "profile",
+        "host":"http://localhost:9001",
+        "path":"/user",
+        "template":"/index.html",
+        "navService":"/nav"
+      },
+      {
+        "id":"settings",
+        "location": "settings",
+        "host":"http://localhost:9002",
+        "path":"/settings",
+        "template":"/index.html",
+        "navService":"/nav"
+      }
+    ]
+  }
+}
+```
+
+Finally, start the service: 
+
+```
+$ PORT=3100 npm run start # port 3100 must be free
+```
