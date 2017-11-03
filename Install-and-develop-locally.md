@@ -260,6 +260,8 @@ You should now have the following services running:
 * ui-microapp on port 9000
 * px-sample-app on port 9004
 
-Open [http://localhost:3000](http://localhost:3000) in your browser. Use the username/password combo "demo/demo" to authenticate.
+Open http://localhost:3000/ in your browser. Use the username/password combo "demo/demo" to authenticate.
 
-Any changes you make the pds-chrome 
+When you change files in pds-chrome during development just refresh the page to see the result. The new code should be available immediately.
+
+If you make any changes to the ui-config-service configuration, you'll need to log out and log back in. Open http://localhost:3000/logout in your browser to log out then open http://localhost:3000/ to log back in.
