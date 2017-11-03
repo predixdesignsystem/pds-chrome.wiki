@@ -126,9 +126,9 @@ In the ui-config-service folder, replace `localconfig.json` file with the follow
     },
     "theme": {
       "baseUri": "http://localhost:3000/ui-hub-assets/bower_components/pds-chrome",
-      "main": "build/es6/views/main.handlebars",
-      "error" : "build/es6/views/error_chromeful.handlebars",
-      "errorChromeless" : "build/es6/views/error_chromeless.handlebars",
+      "main": "views/main.handlebars",
+      "error" : "views/error_chromeful.handlebars",
+      "errorChromeless" : "views/error_chromeless.handlebars",
       "options": {}
     },
     "apps": [
@@ -250,3 +250,16 @@ Then start the service:
 ```
 $ npm run start
 ```
+
+### Start developing
+
+You should now have the following services running:
+
+* ui-app-hub on port 3000
+* ui-config-service on port 3100
+* ui-microapp on port 9000
+* px-sample-app on port 9004
+
+Open [http://localhost:3000](http://localhost:3000) in your browser. Use the username/password combo "demo/demo" to authenticate.
+
+Any changes you make the pds-chrome 
