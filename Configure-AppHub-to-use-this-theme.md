@@ -26,7 +26,7 @@ The following theme options should be set:
 * `main`, `error`, `errorChromeless` - These are the paths to each pds-chrome theme template AppHub will load when responding to requests from your users. See the **Choosing a pds-chrome build** section below for more information.
 * `options` - (Optional) A set of configuration options that AppHub will pass to the pds-chrome theme to change the way it is redenred. See the **Configuring pds-chrome with theme options** section below for more information.
 
-### Choosing a pds-chrome build
+# Choosing a pds-chrome build
 
 pds-chrome has 2 build types developers can choose from:
 
@@ -64,7 +64,7 @@ Use the following theme template paths in your configuration to get this build:
 }
 ```
 
-### Configuring pds-chrome with theme options
+# Configuring pds-chrome with theme options
 
 The look and feel of the pds-chrome theme can be configured through the theme configuration `options` object. Configurations are global across an ui-app-hub instance, and can't be changed for each micro app.
 
