@@ -30,7 +30,7 @@ The following theme options should be set:
 
 pds-chrome has 2 build types developers can choose from:
 
-**ES6** - This build is bundled, optimized, and includes ES6 JavaScript. Development teams that only support modern browsers can opt to load this build and will see the best performance. 
+**ES6:** This build is bundled, optimized, and includes ES6 JavaScript. Development teams that only support modern browsers can opt to load this build and will see the best performance. 
 
 Use the following theme template paths in your configuration to get this build:
 
@@ -47,7 +47,7 @@ Use the following theme template paths in your configuration to get this build:
 }
 ```
 
-**ES5** - This build is bundled, optimized, and all JavaScript is transpiled to ES5. Development teams supporting older browsers that do not include all ES6 features should choose this option.
+**ES5:** This build is bundled, optimized, and all JavaScript is transpiled to ES5. Development teams supporting older browsers that do not include all ES6 features should choose this option.
 
 Use the following theme template paths in your configuration to get this build:
 
