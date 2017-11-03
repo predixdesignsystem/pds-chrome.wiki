@@ -8,7 +8,7 @@ To use pds-chrome, you'll need to add a `theme` object to your AppHub configurat
 
 ```
 {
-  "name":"AppHub Demo",
+  "name": "AppHub Demo",
   ...
   "theme": {
     "baseUri": "http://ui-app-hub-host.com/ui-hub-assets/bower_components/pds-chrome",
@@ -16,7 +16,7 @@ To use pds-chrome, you'll need to add a `theme` object to your AppHub configurat
     "error": "build/es6/views/error_chromeful.handlebars",
     "errorChromeless": "build/es6/views/error_chromeless.handlebars",
     "options": {}
-  },
+  }
 }
 ```
 
@@ -36,14 +36,14 @@ Use the following theme template paths in your configuration to get this build:
 
 ```
 {
-  "name":"AppHub Demo",
+  "name": "AppHub Demo",
   ...
   "theme": {
     ...
     "main": "build/es6/views/main.handlebars",
     "error": "build/es6/views/error_chromeful.handlebars",
     "errorChromeless": "build/es6/views/error_chromeless.handlebars"
-  },
+  }
 }
 ```
 
@@ -53,13 +53,42 @@ Use the following theme template paths in your configuration to get this build:
 
 ```
 {
-  "name":"AppHub Demo",
+  "name": "AppHub Demo",
   ...
   "theme": {
     ...
     "main": "build/es5/views/main.handlebars",
     "error": "build/es5/views/error_chromeful.handlebars",
     "errorChromeless": "build/es5/views/error_chromeless.handlebars"
-  },
+  }
+}
+```
+
+### Configuring pds-chrome with theme options
+
+The look and feel of the pds-chrome theme can be configured through the theme configuration `options` object. Configurations are global across an ui-app-hub instance, and can't be changed for each micro app.
+
+The following `options` can be sent:
+
+* `brandingBar: Object`
+  * `disabled: boolean = false` | Hides the branding bar
+  * `hideLogo: boolean = false` | Hides the logo next to the app name
+  * `hideAttribution: boolean = false` | Hides the 'Powered by Predix' text and logo
+
+For example, to hide the logo and attribution from the theme branding bar set the following options in your configuration:
+
+```
+{
+  "name": "AppHub Demo",
+  ...
+  "theme": {
+    ...
+    "options": {
+      "brandingBar": {
+        "hideLogo": true,
+        "hideAttribution": true
+      }
+    }
+  }
 }
 ```
