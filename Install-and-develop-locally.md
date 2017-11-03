@@ -265,3 +265,42 @@ Open http://localhost:3000/ in your browser. Use the username/password combo "de
 When you change files in pds-chrome during development just refresh the page to see the result. The new code should be available immediately.
 
 If you make any changes to the ui-config-service configuration, you'll need to log out and log back in. Open http://localhost:3000/logout in your browser to log out then open http://localhost:3000/ to log back in.
+
+# 4. Build project for production
+
+A set of build tasks are included in pds-chrome to prepare it for release and use in production. These build steps bundle imported code into fewer files to speed loading over HTTP1, transpile ES6 JavaScript to ES5 to ensure it is compatible with old browsers, and make other small changes to ensure the fastest time-to-interactive.
+
+To build the project, make changes to the code then run `gulp build`. The resulting code will be placed in the `build/` folder. Two different builds are created:
+
+* `build/es6/` - This build is bundled and optimized but keeps the original ES6 JavaScript. Development teams that only support modern browsers can opt to load this build and will see better performance.
+* `build/es5/` - This build is bundled, optimized, and all JavaScript is transpiled to ES5. Development teams supporting older browsers that do not include all ES6 features should choose this option.
+
+You should check the updated `build/` folder after running build tasks.
+
+### Testing the built code
+
+To test the built pds-chrome theme in older browsers, update the theme part of your configuration (likely found in ui-config-service) to load from one of the `build/es*/` folders. 
+
+To load the **ES6** code set your theme configuration paths to the following:
+
+```
+"theme": {
+  "baseUri": "http://localhost:3000/ui-hub-assets/bower_components/pds-chrome",
+  "main": "build/es6/views/main.handlebars",
+  "error" : "build/es6/views/error_chromeful.handlebars",
+  "errorChromeless" : "build/es6/views/error_chromeless.handlebars",
+  "options": {}
+}
+```
+
+To load the **ES5** code update set theme configuration paths to the following:
+
+```
+"theme": {
+  "baseUri": "http://localhost:3000/ui-hub-assets/bower_components/pds-chrome",
+  "main": "build/es5/views/main.handlebars",
+  "error" : "build/es5/views/error_chromeful.handlebars",
+  "errorChromeless" : "build/es6/views/error_chromeless.handlebars",
+  "options": {}
+}
+```
