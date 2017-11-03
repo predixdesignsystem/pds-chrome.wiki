@@ -125,18 +125,11 @@ In the ui-config-service folder, replace `localconfig.json` file with the follow
       "preferredLocale" : "en"
     },
     "theme": {
-      "baseUri": "http://localhost:3005",
-      "main": "src/main.handlebars",
-      "options": {
-        "nav": {
-          "position": "horizontal"
-        },
-        "brandingBar": {
-          "disabled": false,
-          "hidePoweredByPredix": false,
-          "hideGELogo": false
-        }
-      }
+      "baseUri": "http://localhost:3000/ui-hub-assets/bower_components/pds-chrome",
+      "main": "build/es6/views/main.handlebars",
+      "error" : "build/es6/views/error_chromeful.handlebars",
+      "errorChromeless" : "build/es6/views/error_chromeless.handlebars",
+      "options": {}
     },
     "apps": [
       {
