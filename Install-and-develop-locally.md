@@ -7,7 +7,7 @@ Install the following on your machine before you continue in this guide:
 * [node/npm](https://nodejs.org/en/)
 * [bower](https://bower.io/)
 
-# 2. Clone the pds-chrome repo and install dependencies
+# 2. Setup pds-chrome
 
 Run the following commands in your shell to clone pds-chrome and install its dependencies:
 
@@ -23,7 +23,7 @@ Next, add pds-chrome to our local bower registry so we can use it in ui-app-hub:
 $ bower link
 ```
 
-# 3. Clone and install dependencies for additional projects
+# 3. Setup AppHub services
 
 AppHub is usually run in the cloud by deploying a ui-app-hub instance, supporting services, and 1 or more microapps that will be accessed through the AppHub instance. To develop locally, we need to simulate that environment. During development, we need the following services running:
 
