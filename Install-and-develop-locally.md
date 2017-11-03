@@ -304,3 +304,21 @@ To load the **ES5** code update set theme configuration paths to the following:
   "options": {}
 }
 ```
+
+# 5. Run automated tests
+
+An automated test suite is included to ensure that changes to the code do not break expected functionality. The tests are run using Nightwatch to coordinate test runs, Selenium for browser automation, and Mocha to structure the tests. The tests can be found in `test/` and the configuration can be found in `nightwatch.conf.js`. 
+
+All dependencies required to run the tests on Mac OS X with Chrome are installed automatically through `npm install`. Use the following command in your shell to run the test suite:
+
+```
+$ npm run test:e2e
+```
+
+To debug tests it is useful to run the pds-chrome theme in isolation, without connecting it to all the other AppHub services locally. Run the following command to run pds-chrome e2e server manually:
+
+```
+$ npm run test:e2e-server
+```
+
+Open http://localhost:3030/ in your browser to debug the pds-chrome theme in the same environment as the test runner.
