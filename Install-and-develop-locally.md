@@ -42,7 +42,7 @@ $ npm install
 $ bower install
 ```
 
-Add the local pds-chrome folder to ui-app-hub's bower_components folder by running bower link:
+Link the local pds-chrome folder to ui-app-hub's bower_components directory by running the following command in the ui-app-hub folder:
 
 ```
 $ bower link pds-chrome
@@ -223,4 +223,37 @@ Finally, start the service:
 
 ```
 $ PORT=3100 npm run start # port 3100 must be free
+```
+
+## Install ui-microapp
+
+First, run the following commands in your shell to clone ui-microapp and install its dependencies:
+
+```
+$ git clone https://github.build.ge.com/hubs/ui-microapp.git && cd ui-microapp
+$ npm install
+$ bower install
+```
+
+Then start the service:
+
+```
+$ npm run start
+```
+
+## Install px-sample-microapp
+
+
+First, run the following commands in your shell to clone px-sample-microapp install its dependencies:
+
+```
+$ git clone https://github.build.ge.com/212584602/px-sample-microapp.git && cd px-sample-microapp
+$ npm install
+$ bower install
+```
+
+Then start the service:
+
+```
+$ npm run start
 ```
