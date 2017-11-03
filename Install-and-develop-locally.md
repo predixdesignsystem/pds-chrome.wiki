@@ -32,7 +32,7 @@ AppHub is usually run in the cloud by deploying a ui-app-hub instance, supportin
 * ui-microapp on port 9000
 * px-sample-app on port 9004
 
-## Install ui-app-hub
+### Install ui-app-hub
 
 First, run the following commands in your shell to clone ui-app-hub and install its dependencies:
 
@@ -80,7 +80,7 @@ Finally, start the service:
 $ npm run start
 ```
 
-## Install ui-config-service
+### Install ui-config-service
 
 First, run the following commands in your shell to clone ui-config-service and install its dependencies:
 
@@ -225,7 +225,7 @@ Finally, start the service:
 $ PORT=3100 npm run start # port 3100 must be free
 ```
 
-## Install ui-microapp
+### Install ui-microapp
 
 First, run the following commands in your shell to clone ui-microapp and install its dependencies:
 
@@ -241,7 +241,7 @@ Then start the service:
 $ npm run start
 ```
 
-## Install px-sample-microapp
+### Install px-sample-microapp
 
 
 First, run the following commands in your shell to clone px-sample-microapp install its dependencies:
